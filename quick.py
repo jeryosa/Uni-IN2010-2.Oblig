@@ -7,7 +7,24 @@ def sort(A):
 
     # velger en pivot
     def choose_pivot(A, low, high):
-        return high
+        mid = (low + high) // 2
+        a, b, c = A[low], A[mid], A[high]
+
+        # Returner indeksen til median(a, b, c) ved å bruke bare <
+        if a < b:
+            if b < c:
+                return mid          # a < b < c
+            elif a < c:
+                return high         # a < c <= b
+            else:
+                return low          # c <= a < b
+        else:
+            if a < c:
+                return low          # b <= a < c
+            elif b < c:
+                return high         # b < c <= a
+            else:
+                return mid          # c <= b <= a
 
     # deler opp arrayet
     def quicksort(A, low, high):
@@ -30,7 +47,7 @@ def sort(A):
         while left <= right:
             while left <= right and A[left] < pivot:
                 left += 1
-            while right >= left and A[right] > pivot:
+            while right >= left and pivot < A[right]:
                 right -= 1
             if left <= right:
                 A.swap(left, right)
