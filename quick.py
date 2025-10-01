@@ -10,7 +10,6 @@ def sort(A):
         mid = (low + high) // 2
         a, b, c = A[low], A[mid], A[high]
 
-        # Returner indeksen til median(a, b, c) ved å bruke bare <
         if a < b:
             if b < c:
                 return mid          # a < b < c
